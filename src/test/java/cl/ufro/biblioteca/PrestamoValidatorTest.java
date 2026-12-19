@@ -8,6 +8,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 import java.time.Clock;
 import java.time.LocalDate;
+import java.time.Month;
 import java.time.ZoneOffset;
 import java.util.stream.Stream;
 
@@ -17,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PrestamoValidatorTest {
 
-    private static final LocalDate FECHA_ACTUAL_FIJA = LocalDate.of(2026, 12, 19);
+    private static final LocalDate FECHA_ACTUAL_FIJA = LocalDate.of(2026, Month.DECEMBER, 19);
     private static final Clock FIXED_CLOCK = Clock.fixed(
             FECHA_ACTUAL_FIJA.atStartOfDay(ZoneOffset.UTC).toInstant(),
             ZoneOffset.UTC
