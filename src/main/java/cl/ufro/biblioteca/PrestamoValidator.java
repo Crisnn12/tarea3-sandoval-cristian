@@ -34,6 +34,7 @@ public class PrestamoValidator {
             "docente", 14L
     );
     private static final String MSG_FORMATO_FECHA = "Formato de fecha no válido";
+    private static final String CAMPO_FECHA_DEVOLUCION = "fecha_devolucion";
 
     private final Set<String> catalogoCodigos;
     private final Clock clock;
@@ -114,20 +115,20 @@ public class PrestamoValidator {
     ) {
         LocalDate fechaDevolucion = parsearFecha(textoFecha);
         if (fechaDevolucion == null) {
-            errores.add(new CampoError("fecha_devolucion", MSG_FORMATO_FECHA));
+            errores.add(new CampoError(CAMPO_FECHA_DEVOLUCION, MSG_FORMATO_FECHA));
             return;
         }
         if (fechaPrestamoValida == null || !tipoUsuarioValido) {
             return;
         }
         if (!fechaDevolucion.isAfter(fechaPrestamoValida)) {
-            errores.add(new CampoError("fecha_devolucion",
+            errores.add(new CampoError(CAMPO_FECHA_DEVOLUCION,
                     "La fecha de devolución debe ser posterior a la fecha de préstamo"));
             return;
         }
         long dias = ChronoUnit.DAYS.between(fechaPrestamoValida, fechaDevolucion);
         if (dias > PLAZOS_MAXIMOS.get(tipoUsuario)) {
-            errores.add(new CampoError("fecha_devolucion",
+            errores.add(new CampoError(CAMPO_FECHA_DEVOLUCION,
                     "El plazo excede el máximo permitido para el tipo de usuario"));
         }
     }
@@ -161,14 +162,11 @@ public class PrestamoValidator {
         }
 
         int resto = 11 - (suma % 11);
-        char dvEsperado;
-        if (resto == 11) {
-            dvEsperado = '0';
-        } else if (resto == 10) {
-            dvEsperado = 'K';
-        } else {
-            dvEsperado = (char) ('0' + resto);
-        }
+        char dvEsperado = switch (resto) {
+            case 11 -> '0';
+            case 10 -> 'K';
+            default -> (char) ('0' + resto);
+        };
         return dvIngresado == dvEsperado;
     }
 
