@@ -197,4 +197,5 @@ class PrestamoValidatorTest {
                                 "El plazo excede el máximo permitido para el tipo de usuario"),
                                 resultado.errores().get(1));
         }
+
 }

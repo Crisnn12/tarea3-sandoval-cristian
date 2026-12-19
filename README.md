@@ -7,7 +7,31 @@ Sistema de validación de solicitudes de préstamo de libros para la Biblioteca 
 
 ## Ejemplo de uso (`curl`)
 
-> Pendiente: completar después de implementar el endpoint `POST /api/prestamos/validar` (Desafío 4).
+Levantar la aplicación:
+
+```bash
+./mvnw spring-boot:run
+```
+
+En Windows (PowerShell):
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Ejemplo de llamada al endpoint `POST /api/prestamos/validar`:
+
+```bash
+curl -X POST http://localhost:8080/api/prestamos/validar \
+  -H "Content-Type: application/json" \
+  -d '{"cadena": "INF-0042,20.345.678-6,estudiante,2026-11-10,2026-11-17"}'
+```
+
+En PowerShell (usando `curl.exe`):
+
+```powershell
+curl.exe -X POST http://localhost:8080/api/prestamos/validar -H "Content-Type: application/json" -d '{\"cadena\": \"INF-0042,20.345.678-6,estudiante,2026-11-10,2026-11-17\"}'
+```
 
 ## Informe SonarQube
 
