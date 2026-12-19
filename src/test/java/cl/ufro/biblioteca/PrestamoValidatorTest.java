@@ -3,7 +3,9 @@ package cl.ufro.biblioteca;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.Clock;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -11,11 +13,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PrestamoValidatorTest {
 
+        private static final LocalDate FECHA_ACTUAL_FIJA = LocalDate.of(2026, 12, 19);
+        private static final Clock FIXED_CLOCK = Clock.fixed(
+                        FECHA_ACTUAL_FIJA.atStartOfDay(ZoneOffset.UTC).toInstant(),
+                        ZoneOffset.UTC
+        );
+
         private PrestamoValidator validator;
 
         @BeforeEach
         void setUp() {
-                validator = new PrestamoValidator();
+                validator = new PrestamoValidator(FIXED_CLOCK);
         }
 
         @Test
@@ -125,7 +133,7 @@ class PrestamoValidatorTest {
 
         @Test
         void fechaPrestamoPosteriorAHoy() {
-                LocalDate manana = LocalDate.now().plusDays(1);
+                LocalDate manana = FECHA_ACTUAL_FIJA.plusDays(1);
                 LocalDate devolucion = manana.plusDays(3);
                 String cadena = String.format("INF-0042,20.345.678-6,estudiante,%s,%s", manana, devolucion);
 
